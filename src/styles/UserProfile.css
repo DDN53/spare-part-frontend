@@ -1,0 +1,404 @@
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.profile-page {
+  background: var(--bg-muted);
+  min-height: 100vh;
+}
+
+.profile-header h1 {
+  margin: 0;
+  color: var(--text);
+}
+
+.profile-header p {
+  margin: 4px 0 1rem;
+  color: var(--muted);
+}
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.profile-sidebar {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.profile-avatar {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.avatar-circle {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.5rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.profile-nav {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 20px;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nav-item.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(88, 101, 242, 0.06);
+}
+
+.profile-main {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.alert {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.alert-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.alert-danger {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+/* Tabs content */
+.profile-tab h2,
+.password-tab h2,
+.orders-tab h2 {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+/* Form layout: keep inputs from overflowing and provide sensible widths */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  align-items: start;
+  min-width: 0; /* allow children to shrink below intrinsic width */
+}
+
+.form-group {
+  min-width: 0; /* important for truncation inside grid/flex parents */
+}
+
+/* Ensure all form controls don't exceed their container */
+.profile-main .form-control,
+.profile-main .phone-code,
+.profile-main .phone-number {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 40px;
+}
+
+/* Phone row: keep code small and number flexible */
+.phone-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.phone-code {
+  flex: 1;
+  max-width: 120px;
+  min-width: 56px;
+}
+
+.phone-number {
+  flex: 8;
+  min-width: 0; /* allow shrinking on narrow screens */
+}
+
+/* Small screens: single column form */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .phone-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .phone-code {
+    flex: 0 0 auto;
+    max-width: none;
+    width: 100%;
+  }
+}
+
+/* Points activity cards */
+.points-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+  
+}
+
+.point-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 84px;
+}
+
+.point-card .pc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.point-card .pc-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.pc-amount {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pc-points {
+  background: var(--bg);
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.point-card.referral .pc-points {
+  background: rgba(34,197,94,0.08);
+  color: #16a34a;
+}
+
+.point-card.order .pc-points {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+.pc-note {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-main-card .stat-card {
+  background: var(--border);
+}
+
+/* spacing utilities */
+.mb-1 { margin-bottom: 1rem; }
+.mt-2 { margin-top: 10px; }
+
+/* profile main card area */
+.profile-main-card {
+  margin-bottom: 1rem;
+}
+
+/* stat cards (used in points summary) */
+.stat-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.stat-card {
+  flex: 1 1 200px;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+/* small compact button style */
+.small-btn {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+/* referred users list */
+.referred-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.referred-user-row {
+  padding: 8px 12px;
+  margin: 4px 0;
+  background: var(--bg-muted);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* ensure pc-source text capitalization (moved from inline) */
+.pc-source {
+  text-transform: capitalize;
+}
+
+/* Profile page skeleton helpers (re-uses .skeleton from index.css) */
+.profile-skel {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.profile-sidebar-skel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  min-height: 220px;
+}
+
+.sk-avatar-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: var(--muted-bg);
+}
+
+.sk-avatar-name { width: 60%; height: 18px; border-radius: 8px; }
+.sk-avatar-email { width: 80%; height: 12px; border-radius: 6px; }
+
+.sk-nav-item {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+}
+
+/* main skeleton area */
+.profile-main-skel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* form skeleton rows */
+.form-skel {
+  display: grid;
+  gap: 10px;
+}
+.sk-section-h { width: 40%; height: 18px; border-radius: 8px; }
+.sk-form-row { width: 100%; height: 44px; border-radius: 10px; }
+.sk-btn-wide { width: 180px; height: 40px; border-radius: 10px; }
+
+/* points cards skeleton */
+.sk-points-total { width: 36%; height: 18px; border-radius: 8px; margin-bottom: 8px; }
+.sk-stat-card {
+  width: 100%;
+  height: 78px;
+  border-radius: 10px;
+}
+
+/* reuse existing responsive rules for profile layout */
+@media (max-width: 950px) {
+  .profile-skel {
+    grid-template-columns: 1fr;
+  }
+  .profile-sidebar-skel {
+    position: static;
+    width: 100%;
+  }
+}
+
+/* ensure skeleton elements don't force horizontal scroll */
+.profile-skel, .profile-main-skel, .profile-sidebar-skel { min-width: 0; }
+
+/* Responsive: single column on small screens */
+@media (max-width: 900px) {
+  .points-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 950px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+  }
+  .profile-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .phone-row {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .phone-code {
+    width: 100%;
+  }
+}

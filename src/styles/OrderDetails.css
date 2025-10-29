@@ -1,0 +1,271 @@
+.order-details-page {
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(106,162,255,0.08), transparent 60%),
+              radial-gradient(900px 700px at 110% 10%, rgba(155,123,255,0.08), transparent 50%),
+              var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  line-height: 1.5;
+}
+
+/* 3 columns on wide screens: items | payment methods | summary */
+.order-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-top: 12px;
+}
+
+/* Skeleton-specific layout re-using .skeleton rules from index.css */
+.order-content-skel {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-top: 12px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* items skeleton mirrors real rows */
+.order-item-skel {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  min-width: 0;
+}
+
+/* keep details column layout */
+.order-item-skel .order-item-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* payment methods skeleton list */
+.payment-methods-skel-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+/* summary skeleton */
+.summary-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  box-sizing: border-box;
+  min-height: 120px;
+}
+
+/* ensure skeleton blocks don't overflow their containers */
+.order-content-skel,
+.payment-methods-skel-list,
+.summary-skel,
+.order-items {
+  min-width: 0;
+}
+
+/* Skeleton size helpers for OrderDetails (uses .skeleton from index.css) */
+
+.sk-order-item-details { width: 100%; }
+.skeleton.sk-item-image { width: 100%; height: 48px; border-radius: 8px; flex: 0 0 48px; }
+.skeleton.sk-item-title { width: 100%; height: 16px; border-radius: 6px; }
+.skeleton.sk-item-sub { width: 50px; height: 12px; border-radius: 6px; }
+
+.skeleton.sk-item-qty { width: 56px; height: 16px; border-radius: 6px; }
+.skeleton.sk-item-total { width: 80px; height: 18px; border-radius: 6px; }
+
+.skeleton.sk-payment-heading { width: 120px; height: 18px; }
+.skeleton.sk-payment-method { height: 48px; border-radius: 12px; width: 100%; }
+
+.skeleton.sk-summary-heading { width: 80%; height: 18px; }
+.skeleton.sk-summary-line-60 { width: 60%; height: 14px; margin-bottom: 8px; border-radius: 6px; }
+.skeleton.sk-summary-line-40 { width: 40%; height: 14px; margin-bottom: 8px; border-radius: 6px; }
+.skeleton.sk-summary-total { width: 48%; height: 18px; margin-top: 6px; border-radius: 6px; }
+
+.sk-order-details-actions {
+  gap: 8px;
+  margin-top: 12px;
+}
+.skeleton.sk-action-btn { width: 100%; height: 36px; border-radius: 10px; margin-top: 12px; }
+
+/* ensure skeleton helpers don't cause overflow */
+.order-content-skel .skeleton { min-width: 0; }
+
+.payment-badge {
+  margin-left: auto; /* push badge to the far right inside the flex row */
+  background: #065f46b3; /* light green background */
+  color: #00ff51; /* dark green text */
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  line-height: 1;
+  border: 1px solid var(--success);
+  display: inline-block;
+}
+
+/* payment methods grid */
+.payment-methods-card { align-self: start; }
+.payment-methods {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(var(--ring), var(--ring));
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.1s ease;
+}
+.payment-method:hover {
+  background: var(--border);
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.03) inset;
+}
+.payment-method.selected {
+  background: var(--border);
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.25) inset;
+}
+
+.payment-method:disabled,
+.payment-method[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.payment-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  object-fit: contain;
+}
+.payment-name {
+  font-weight: 600;
+}
+
+/* items list */
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* individual item row */
+.order-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.order-item-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-item-details h3 { margin: 0; font-size: 15px; }
+.order-item-details p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+.item-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex: 0 0 48px;
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.item-quantity { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.item-total { font-weight: 700; }
+
+/* summary card */
+.order-summary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.summary-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.summary-card h3 { margin: 0 0 8px; }
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.03);
+}
+.summary-line.total { font-size: 18px; font-weight: 800; margin-top: 6px; border-bottom: none; }
+
+.form-group { margin-top: 8px; }
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.08);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* responsive: stack columns */
+@media (max-width: 1100px) {
+  .order-content { grid-template-columns: 1fr; }
+}
+
+/* responsive: stack columns on smaller screens */
+@media (max-width: 1100px) {
+  .order-content-skel {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-methods-skel-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .payment-methods-skel-list {
+    grid-template-columns: 1fr;
+  }
+
+  .order-item-skel {
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+  }
+}

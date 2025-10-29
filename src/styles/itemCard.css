@@ -1,0 +1,289 @@
+/* Shared minimal defaults so the card looks fine outside page-scoped CSS.
+   Page styles (Items.css, Home.css) already style these classes richly. */
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.18s ease;
+  will-change: transform;
+}
+
+.item-card:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    box-shadow: 0 14px 40px rgba(105, 12, 199, 0.233);
+    border-color: none;
+}
+
+.item-image {
+  position: relative;
+  width: 100%;
+  flex: 0 0 auto;
+  background: #f3f4f6;
+}
+.item-image::before {
+  content: "";
+  display: block;
+  width: 100%;
+  padding-top: 56.25%;
+}
+
+.item-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05);
+  transition: transform 0.35s ease;
+}
+
+.item-card:hover .item-image img {
+  transform: scale(1.04);
+}
+
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--discount-text);
+  background: var(--discount);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+}
+
+.item-content {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+/* ensure title and description don't consume the footer space */
+.item-content h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+.item-description {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 38px;
+  flex: 0 0 auto; /* do not grow; footer uses remaining space */
+}
+
+/* footer sits at the bottom of the card content */
+.item-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* price/rating/actions keep previous look but placed in footer */
+.item-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.original-price {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 12px;
+}
+.current-price {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--success);
+  letter-spacing: 0.2px;
+  background: none;
+  color: var(--success);
+}
+
+.item-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  line-height: 1;
+}
+.star {
+  font-style: normal;
+  font-size: 14px;
+  color: #2a3142;
+  text-shadow: 0 0 0 rgba(0,0,0,0);
+}
+.star.filled {
+  color: #f8d377;
+  text-shadow: 0 0 20px rgba(248, 211, 119, 0.25);
+}
+.rating-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* keep actions at bottom in a compact grid */
+.item-bottom-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.no-items {
+  margin: 28px 0;
+  padding: 40px;
+  text-align: center;
+  border: 1px dashed #2b3346;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+}
+.no-items h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.no-items p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Skeleton variants for item cards */
+.item-card.item-card-skeleton {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* override image block spacing for skeleton */
+.item-card.item-card-skeleton .item-image {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 56.25%;
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.item-card.item-card-skeleton .item-image .sk-image {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: var(--muted-bg);
+}
+
+/* skeleton content lines */
+.item-card.item-card-skeleton .item-content {
+  padding: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.skeleton.sk-title {
+  width: 70%;
+  height: 18px;
+  border-radius: 6px;
+}
+
+.skeleton.sk-desc {
+  width: 100%;
+  height: 40px;
+  border-radius: 6px;
+}
+
+.skeleton.sk-price {
+  width: 90px;
+  height: 18px;
+  border-radius: 6px;
+}
+
+.skeleton.sk-rating {
+  width: 64px;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeleton.sk-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+}
+
+/* layout for footer skeletons */
+.item-card.item-card-skeleton .item-footer {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ensure skeleton cards don't overflow their grid cells */
+.item-card.item-card-skeleton { min-width: 0; }
+
+@media (max-width: 580px) {
+  /* Make the image fill the card width on small screens */
+  .item-image {
+    /* use native aspect-ratio instead of spacer pseudo element */
+    aspect-ratio: 16 / 9;
+    padding-top: 0;
+    height: auto;
+    overflow: hidden; /* keep rounded corners clipping */
+  }
+  .item-image::before {
+    display: none; /* disable spacer */
+  }
+  .item-image img {
+    position: static;   /* participate in normal flow */
+    inset: auto;
+    width: 100%;        /* fill width */
+    height: 100%;       /* fill container height (from aspect-ratio) */
+    object-fit: cover;  /* crop to fit */
+    transform: none;    /* avoid scale hover on mobile */
+  }
+}
+
+/* Keep skeleton variant consistent on small screens */
+@media (max-width: 580px) {
+  .item-card.item-card-skeleton .item-image {
+    aspect-ratio: 16 / 9;
+    padding-top: 0;
+    height: auto;
+  }
+  .item-card.item-card-skeleton .item-image .sk-image {
+    position: static;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Ensure image spans full card width on small screens even if parent aligns items */
+@media (max-width: 580px) {
+  .item-card { align-items: stretch !important; }
+  .item-card > .item-image {
+    align-self: stretch !important;
+    width: 100% !important;
+    height: 150px;
+  }
+  .item-card > .item-image img {
+    width: 100% !important;
+    height: 100%;
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,97 @@
+/* Admin Dashboard styles (reuses variables from index.css and components from AllItems.css) */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.kpi-card {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.kpi-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+.kpi-value {
+  font-size: clamp(18px, 3.2vw, 26px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.kpi-sub {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.kpi-tags {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--muted-bg);
+  color: var(--muted);
+}
+.tag-success { color: var(--success); border-color: rgba(34,197,94,0.25); background: var(--success-bg); }
+.tag-pending { color: var(--pending); border-color: rgba(245,158,11,0.25); background: var(--pending-bg); }
+.tag-processing { color: var(--paid); border-color: rgba(34,80,197,0.25); background: var(--paid-bg); }
+
+.dash-section { margin-top: 16px; }
+.dash-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dash-section-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* Status pills in tables */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--muted-bg);
+  color: var(--muted);
+}
+.pill-paid, .pill-verified { color: var(--paid); background: var(--paid-bg); border-color: rgba(34,80,197,0.25); }
+.pill-pending { color: var(--pending); background: var(--pending-bg); border-color: rgba(245,158,11,0.25); }
+.pill-processing { color: var(--paid); background: var(--paid-bg); border-color: rgba(34,80,197,0.25); }
+.pill-completed { color: var(--success); background: var(--success-bg); border-color: rgba(34,197,94,0.25); }
+.pill-failed, .pill-cancelled, .pill-refunded { color: var(--danger); background: rgba(255,107,107,0.12); border-color: rgba(255,107,107,0.25); }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}

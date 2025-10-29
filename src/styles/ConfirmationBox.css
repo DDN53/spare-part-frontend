@@ -1,0 +1,66 @@
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.confirm-box {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.confirm-header {
+  padding: 16px 18px 8px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.confirm-header h3 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.confirm-body {
+  padding: 14px 18px 6px 18px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.confirm-actions {
+  padding: 14px 18px 18px 18px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff4d4d, #ff6b6b);
+  border-color: rgba(255,255,255,0.14);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 77, 77, 0.25), inset 0 -6px 10px rgba(255, 255, 255, 0.05);
+}
+
+.btn-danger:hover {
+  filter: saturate(1.05) brightness(1.02);
+}
+
+/* small screens */
+@media (max-width: 480px) {
+  .confirm-box {
+    max-width: 96vw;
+  }
+}

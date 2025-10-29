@@ -1,0 +1,97 @@
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1rem 0.5rem 0.5rem;
+}
+
+.footer-content {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.footer-section h4,
+.footer-section h5 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+.footer-section p {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.footer-links li + li {
+  margin-top: 6px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-right: 1rem;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.social-links {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.social-link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+
+.social-link:hover {
+  color: var(--text);
+  border-color: #cbd5e1;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  margin: 0.5rem 0 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.footer .btn.android-app-download {
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}

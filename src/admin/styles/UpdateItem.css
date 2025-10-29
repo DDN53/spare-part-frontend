@@ -1,0 +1,103 @@
+/* Page header */
+.admin-page .page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.admin-page .filter-card {
+  border: none;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+.admin-page .filter-grid {
+  background: var(--bg);
+  border: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 12px 0;;
+}
+
+.admin-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.admin-page .filter-group .category-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-page .filter-group .category-group .inline {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-page .filter-group .category-group .inline .form-control,
+.admin-page .filter-group .category-group .inline select.form-control {
+  flex: 1 1 auto;
+  min-width: 0; /* allow it to shrink on small screens */
+}
+
+/* Keep button sized to content */
+.admin-page .filter-group .category-group .inline .btn {
+  flex: 0 0 auto;
+}
+
+.admin-page .filter-grid .form-control {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  box-sizing: border-box;
+  height: 40px;
+}
+
+.admin-page .form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-page .form-actions .btn {
+  min-width: 120px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .filter-grid { grid-template-columns: 1fr; }
+  .inline { flex-direction: column-reverse; align-items: stretch; }
+  .inline .btn { width: 100%; }
+  .form-actions { flex-direction: column-reverse; gap: 8px; }
+  .form-actions .btn { width: 100%; }
+  .admin-page .form-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .admin-page .form-actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* prevent inputs from overflowing / overlapping */

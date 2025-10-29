@@ -1,0 +1,134 @@
+.ur-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  z-index: 3000;
+  padding: 20px;
+}
+
+.ur-container {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: saturate(140%) blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 25px;
+  color: var(--text);
+  box-sizing: border-box;
+
+  /* prevent children from overflowing and make sizing predictable */
+  overflow: hidden;
+  max-width: calc(520px);
+}
+
+/* ensure the form fits the container */
+.ur-form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ensure all controls respect container width */
+.ur-form .form-control,
+.ur-form input,
+.ur-form textarea,
+.ur-form select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+/* textarea: allow vertical resize but never overflow horizontally */
+.ur-form textarea {
+  resize: vertical;
+  min-height: 120px;
+  max-height: 50vh;
+  width: 100%;
+}
+
+/* keep header content from forcing extra width */
+.ur-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+/* Header */
+.ur-header h1 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.ur-close {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 4px;
+  height: 40px;
+  width: 40px;
+  transition: all 0.2s ease;
+}
+.ur-close:hover {
+  background: var(--border);
+  color: var(--text);
+  transform: rotate(90deg);
+}
+
+/* Stars */
+.ur-stars { display: inline-flex; gap: 6px; align-items: center; }
+.ur-star {
+  font-size: 22px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d1d5db;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.ur-star.filled { color: #f59e0b; background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.12); }
+
+/* Buttons / actions */
+.ur-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* Alert */
+.ur-alert {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .ur-container { padding: 14px; max-width: 100%; border-radius: 12px; }
+  .ur-star { width: 32px; height: 32px; font-size: 18px; }
+  .ur-actions { flex-direction: column-reverse; gap: 8px; }
+}

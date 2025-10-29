@@ -1,0 +1,486 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar.admin-navbar {
+  z-index: inherit;
+}
+
+.navbar-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: inline-block;
+  border-radius: 6px;
+}
+
+.navbar-avatar {
+  width: 36px;
+  height: 36px;
+  margin: 0 0 0;
+  background: var(--accent-2-dark);
+  border: 1px solid var(--muted);
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.navbar-brand-text {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.navbar-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  opacity: 0;
+
+  /* stack the three bars vertically and enable transitions */
+  display: inline-flex;
+  flex-direction: column;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+/* bar styling and transition */
+.navbar-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transform-origin: center;
+  transition: transform 180ms ease, opacity 150ms ease, width 150ms ease;
+}
+
+/* When open, morph bars into an "X" */
+.navbar-toggle.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.navbar-toggle.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+  width: 0;
+}
+.navbar-toggle.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Desktop-only menu */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Mobile menu trigger visible on small screens */
+@media (max-width: 900px) {
+  .navbar-toggle {
+    display: inline-flex;
+  }
+  /* hide desktop menu entirely on mobile; use mobile-menu instead */
+  .navbar-menu {
+    display: none !important;
+  }
+}
+
+/* Mobile dropdown (separate from desktop) */
+.mobile-menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  z-index: 999; /* behind the panel, above navbar */
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 60px; /* below navbar */
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 60px);
+  overflow: auto;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 60px 24px rgba(0,0,0,0.35);
+  z-index: 1001;
+  padding: 0.75rem;
+  display: none;
+  animation: mobileSlideDown 160ms ease-out;
+}
+
+.mobile-menu.admin-panel {
+  top: 120px;
+}
+
+@keyframes mobileSlideDown {
+  from { opacity: 0; transform: translateY(-80px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* only show on mobile */
+@media (max-width: 900px) {
+  .mobile-menu {
+    display: block;
+  }
+  .mobile-menu-backdrop {
+    display: inline-block;
+  }
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.mobile-close {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 34px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.mobile-menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navbar .menu-item {
+  width: 100%;
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: block;
+}
+
+.menu-item:hover {
+  background: var(--muted-bg);
+}
+
+.menu-item.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.menu-item.danger {
+  background: rgba(220,53,69,0.08);
+  border-color: rgba(220,53,69,0.35);
+  color: var(--danger);
+}
+
+.menu-item.app {
+  background: rgba(53, 53, 220, 0.08);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.menu-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.6rem 0.75rem;
+}
+
+.menu-section-title {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.menu-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.menu-chip {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.menu-chip:hover {
+  background: var(--muted-bg);
+}
+
+.menu-current {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Keep cart badge aligned within mobile list if reused */
+.menu-item .cart-badge {
+  position: static;
+  margin-left: 6px;
+  border: none;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0.25rem;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.cart-link {
+  position: relative;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: var(--discount);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  line-height: 1;
+  border: 2px solid var(--bg);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0.25rem;
+}
+
+.dropdown-menu {
+  z-index: 2000;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: none;
+  text-align: left;
+  padding: 0.5rem;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+  display: block;
+  background: var(--bg);
+  box-shadow: 0 5px 20px var(--muted-bg);
+}
+
+/* Ensure icons and text align horizontally in profile dropdown */
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  border: none;
+  gap: 10px;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: var(--border);
+}
+
+.dropdown-item .dropdown-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+  
+}
+
+/* Consistent icon sizing and no shrink */
+.dropdown-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* dark mode toggle layout inside dropdown */
+.dropdown-item.dark-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* switch control */
+.dropdown-item .switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.dropdown-item .switch .thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  transition: transform 0.18s ease;
+}
+
+/* ON state */
+.dropdown-item .switch.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.dropdown-item .switch.on .thumb {
+  transform: translateX(20px);
+}
+
+/* keyboard focus for accessibility */
+.dropdown-item:focus,
+.dropdown-item:focus-visible,
+.dropdown-item .switch:focus {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.navbar-login-btn {
+  opacity: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar-toggle {
+    display: inline-flex;
+    opacity: 1;
+  }
+  .navbar-login-btn {
+    opacity: 1;
+    width: 25vw;
+    padding: 5px 10px;
+    font-size: 16px;
+    border-radius: var(--radius-xs);
+  }
+  .navbar-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .navbar-menu.active {
+    display: block;
+  }
+  .navbar-nav {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem;
+  }
+  .nav-link,
+  .dropdown-toggle,
+  .dropdown-item,
+  .btn {
+    width: 100%;
+  }
+  .nav-dropdown:hover .dropdown-menu {
+    display: none;
+  }
+  .nav-dropdown .dropdown-menu {
+    position: static;
+    display: block;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin-top: 0.25rem;
+  }
+  .notif-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

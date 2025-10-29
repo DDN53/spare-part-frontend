@@ -1,0 +1,96 @@
+
+/* Summary columns (Customer | Payment) */
+.admin-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.admin-col h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Key-Value rows inside summary sections */
+.kv {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.kv:last-child {
+  border-bottom: 0;
+}
+.kv .k {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+.kv .v {
+  color: var(--text);
+  font-size: 14px;
+  min-width: 0; /* allow shrink */
+}
+
+/* Controls inside key-value cells */
+.kv .form-control,
+.kv select.form-control {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--muted-bg);
+  color: var(--text);
+}
+
+/* Items table: rely on .admin-items-table from AllItems.css, add row title/sub helpers */
+.row-item-title {
+  font-weight: 700;
+}
+.row-item-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+/* Tighten table footer visuals */
+.admin-items-table tfoot td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Loading (fallback if AllItems.css not loaded) */
+.loading-container { display:flex; align-items:center; justify-content:center; min-height: 220px; }
+.spinner {
+  width: 36px; height:36px; border-radius:50%;
+  border: 4px solid rgba(255,255,255,0.06);
+  border-top-color: var(--accent);
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .admin-two-col {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .kv {
+    grid-template-columns: 140px 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .kv {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .kv .k { font-size: 12.5px; }
+  .kv .v { font-size: 13.5px; }
+}

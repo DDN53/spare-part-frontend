@@ -1,0 +1,322 @@
+
+
+.paid-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.paid-grid-skeleton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.paid-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.paid-card-skeleton {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  min-height: 140px;
+  box-sizing: border-box;
+}
+
+.paid-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.paid-summary-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paid-amount .label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.paid-amount .value {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.paid-meta {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.mono, .mono * {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  letter-spacing: 0.4px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  margin: 5px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  /* text-transform: uppercase; */
+  letter-spacing: 0.6px;
+  border: 1px solid var(--border);
+  background: var(--muted-bg);
+}
+.status-badge.paid,
+.status-badge.processing {
+  background: var(--paid-bg);
+  color: var(--paid);
+  border-color: var(--paid-bg);
+}
+.status-badge.verified,
+.status-badge.completed {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-bg);
+}
+.status-badge.pending {
+  background: var(--pending-bg);
+  color: var(--pending);
+  border-color: var(--pending-bg);
+}
+.status-badge.failed,
+.status-badge.cancelled {
+  background: var(--discount-bg);
+  color: var(--discount);
+  border-color: var(--discount-bg);
+}
+
+.paid-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.items-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.items-list-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 10px;
+  border: 1px dashed rgba(255,255,255,0.06);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+}
+
+.item-row-skel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+
+.item-name {
+  font-weight: 600;
+}
+.small {
+  font-size: 12px;
+}
+
+.item-price {
+  font-weight: 600;
+}
+
+.totals {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.totals-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.total-row.grand {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .paid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Skeleton styles for PaidOrderDetails (re-uses .skeleton rules from index.css) */
+.paid-grid-skeleton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.paid-card-skeleton {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  min-height: 140px;
+  box-sizing: border-box;
+}
+
+/* left summary skeleton */
+.paid-summary-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* right items skeleton list */
+.items-list-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-row-skel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+
+/* totals skeleton block */
+.totals-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sk-paid-meta {
+  width: 70%;
+  height: 15px;
+  margin-bottom: 8px;
+}
+
+.sk-paid-meta-h1 {
+  width: 50%;
+  height: 36px;
+  margin-bottom: 12px;
+}
+
+.sk-paid-meta-btn {
+  width: 110px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.sk-item-main {
+  display: flex;
+  width: 150px;
+  height: 18px;
+  margin-bottom: 6px;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 15px 0;
+}
+
+.sk-item-image {
+  width: 48px;
+  height: 48px;
+}
+
+.sk-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.sk-item-name {
+  width: 100%;
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.sk-item-q {
+  width: 50%;
+  height: 12px;
+}
+
+.sk-item-price {
+  width: 80px;
+  height: 16px;
+  margin-left: 12px;
+}
+
+.sk-totals {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.sk-totals-p {
+  width: 40%;
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.sk-totals-t {
+  width: 48%;
+  height: 18px;
+  margin-top: 6px;
+}
+
+/* responsive: stack skeleton columns on small screens */
+@media (max-width: 900px) {
+  .paid-grid-skeleton {
+    grid-template-columns: 1fr;
+  }
+  .paid-card-skeleton { min-height: auto; }
+}
